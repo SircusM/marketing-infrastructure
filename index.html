@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing Infrastructure Proposal — Capstone Home Loans</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --white: #ffffff;
+    --off-white: #f8f7f4;
+    --light: #f2f0eb;
+    --navy: #1e2d4a;
+    --navy-mid: #2c3f5e;
+    --gold: #b8965a;
+    --gold-light: #d4ae7a;
+    --gold-pale: #f0e4cc;
+    --muted: #7a7570;
+    --rule: rgba(30,45,74,0.1);
+    --rule-light: rgba(30,45,74,0.06);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cover-photo {
+    position: absolute;
+    inset: 0;
+    background: url('https://capstonehomeloans.com/wp-content/uploads/2017/09/seattle-2426307_1920.jpg') center center / cover no-repeat;
+  }
+
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(30,45,74,0.88) 0%,
+      rgba(30,45,74,0.72) 50%,
+      rgba(30,45,74,0.30) 100%
+    );
+  }
+
+  .cover-content {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 72px 56px;
+    min-height: 100vh;
+  }
+
+  .cover-logo {
+    display: flex;
+    align-items: center;
+  }
+
+  .cover-logo img {
+    height: 44px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.92;
+  }
+
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 0 40px;
+  }
+
+  .cover-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.3s;
+  }
+
+  .cover-eyebrow::before {
+    content: '';
+    width: 36px;
+    height: 1px;
+    background: var(--gold-light);
+    flex-shrink: 0;
+  }
+
+  .cover-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(58px, 8vw, 116px);
+    line-height: 0.93;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.5s;
+  }
+
+  .cover-title .accent {
+    color: var(--gold-light);
+    display: block;
+  }
+
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2vw, 22px);
+    color: rgba(255,255,255,0.62);
+    max-width: 500px;
+    line-height: 1.5;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.7s;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease forwards 0.9s;
+  }
+
+  .meta-item { border-top: 1px solid rgba(184,150,90,0.35); padding-top: 10px; }
+
+  .meta-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 3px;
+  }
+
+  .meta-value {
+    font-size: 15px;
+    color: rgba(255,255,255,0.82);
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* ── SECTION BASE ── */
+  .section { padding: 88px 72px; position: relative; }
+  .section-white  { background: var(--white); }
+  .section-light  { background: var(--off-white); }
+  .section-lighter { background: var(--light); }
+  .section-navy   { background: var(--navy); color: var(--white); }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-num::after {
+    content: '';
+    display: block;
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-navy .section-num { color: var(--gold-light); }
+  .section-navy .section-num::after { background: var(--gold-light); }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+
+  .section-navy .section-title { color: var(--white); }
+
+  .section-intro {
+    font-size: 19px;
+    font-style: italic;
+    color: var(--muted);
+    max-width: 640px;
+    line-height: 1.65;
+    margin-bottom: 56px;
+  }
+
+  .section-navy .section-intro { color: rgba(255,255,255,0.55); }
+
+  /* ── PHILOSOPHY ── */
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+
+  .philosophy-cell {
+    background: var(--white);
+    padding: 44px 36px;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .philosophy-cell:hover { background: var(--off-white); }
+
+  .philosophy-cell::before {
+    content: attr(data-num);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(30,45,74,0.04);
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    line-height: 1;
+  }
+
+  .philosophy-cell h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .philosophy-cell p { font-size: 16px; color: var(--muted); line-height: 1.65; }
+
+  /* ── LIFESTYLE BAND ── */
+  .lifestyle-band {
+    position: relative;
+    height: 300px;
+    overflow: hidden;
+  }
+
+  .lifestyle-band img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+
+  .lifestyle-band-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(30,45,74,0.75) 0%, rgba(30,45,74,0.35) 60%, transparent 100%);
+    display: flex;
+    align-items: center;
+    padding: 0 72px;
+  }
+
+  .lifestyle-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(20px, 2.5vw, 30px);
+    color: var(--white);
+    max-width: 560px;
+    line-height: 1.45;
+  }
+
+  .lifestyle-quote strong {
+    font-style: normal;
+    color: var(--gold-light);
+    font-weight: 400;
+  }
+
+  /* ── HARDWARE ── */
+  .hardware-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .hardware-hero {
+    background: var(--navy);
+    padding: 52px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hardware-hero::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,150,90,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hardware-hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 20px;
+  }
+
+  .hardware-hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 12px;
+    letter-spacing: 0.02em;
+  }
+
+  .hardware-hero-spec {
+    font-size: 15px;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+    margin-bottom: 28px;
+  }
+
+  .hardware-hero-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--gold-light);
+    border: 1px solid rgba(184,150,90,0.3);
+    display: inline-block;
+    padding: 7px 14px;
+  }
+
+  .hardware-hero-note {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .hardware-accessories { display: flex; flex-direction: column; gap: 16px; }
+
+  .accessory-card {
+    border: 1px solid var(--rule);
+    padding: 28px 28px;
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+
+  .accessory-card:hover { border-color: var(--gold); }
+
+  .accessory-card h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .accessory-card p { font-size: 14px; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+  .accessory-price { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: var(--gold); }
+
+  /* ── SOFTWARE GRID ── */
+  .software-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .software-card {
+    background: var(--white);
+    padding: 32px 28px;
+    position: relative;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.25s, background 0.25s;
+  }
+
+  .software-card:hover {
+    border-bottom-color: var(--navy);
+    background: var(--off-white);
+  }
+
+  .software-card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+
+  .software-card-category {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(30,45,74,0.35);
+    margin-bottom: 6px;
+  }
+
+  .software-card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    margin-bottom: 10px;
+    line-height: 1.1;
+  }
+
+  .software-card-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+
+  .software-card-price {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--navy);
+  }
+
+  /* ── COST TABLE ── */
+  .cost-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px;
+  }
+
+  .cost-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    text-align: left;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(184,150,90,0.25);
+  }
+
+  .cost-table td {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    vertical-align: top;
+  }
+
+  .cost-table td.monthly-val {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .cost-table td.annual-val {
+    text-align: right;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--gold-light);
+  }
+
+  .cost-table .total-row td {
+    border-top: 1px solid rgba(184,150,90,0.3);
+    border-bottom: none;
+    padding-top: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+  }
+
+  .cost-table .total-row td.monthly-val { color: rgba(255,255,255,0.45); font-size: 18px; }
+  .cost-table .total-row td.annual-val { color: var(--gold-light); font-size: 20px; }
+
+  .cost-range {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(184,150,90,0.15);
+    margin-top: 40px;
+  }
+
+  .cost-range-item { background: rgba(255,255,255,0.04); padding: 32px 36px; }
+  .cost-range-label { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+  .cost-range-value { font-family: 'Bebas Neue', sans-serif; font-size: 48px; color: var(--white); line-height: 1; }
+  .cost-range-sub { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 6px; font-style: italic; }
+
+  .pricing-note {
+    margin-top: 32px;
+    padding: 22px 28px;
+    border-left: 3px solid rgba(184,150,90,0.4);
+    background: rgba(184,150,90,0.05);
+  }
+
+  .pricing-note p { font-size: 13px; font-style: italic; color: rgba(255,255,255,0.4); line-height: 1.7; margin-bottom: 6px; }
+  .pricing-note p:last-child { margin-bottom: 0; }
+  .pricing-note strong { color: rgba(255,255,255,0.6); font-style: normal; font-weight: 400; }
+
+  /* ── SCALE TIERS ── */
+  .scale-tiers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .scale-tier {
+    border: 1px solid var(--rule);
+    padding: 36px 28px;
+    background: var(--white);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .scale-tier:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(30,45,74,0.08);
+  }
+
+  .scale-tier-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(184,150,90,0.25);
+    padding: 4px 8px;
+    display: inline-block;
+    margin-bottom: 18px;
+    background: var(--gold-pale);
+  }
+
+  .scale-tier h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.03em; color: var(--navy); margin-bottom: 10px; }
+  .scale-tier p { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+  .scale-tier ul { list-style: none; }
+  .scale-tier ul li { font-size: 13px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid var(--rule-light); display: flex; align-items: center; gap: 8px; }
+  .scale-tier ul li::before { content: '→'; color: var(--gold); font-size: 11px; flex-shrink: 0; }
+
+  .scale-tier.featured { background: var(--navy); border-color: rgba(184,150,90,0.2); }
+  .scale-tier.featured h3 { color: var(--white); }
+  .scale-tier.featured p { color: rgba(255,255,255,0.6); }
+  .scale-tier.featured ul li { color: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.07); }
+  .scale-tier.featured .scale-tier-badge { background: rgba(184,150,90,0.12); border-color: rgba(184,150,90,0.3); }
+
+  /* ── CUSTOM TOOLS ── */
+  .custom-tools-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .custom-tool {
+    padding: 36px 32px;
+    border: 1px solid var(--rule);
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+
+  .custom-tool:hover { border-color: var(--navy); }
+
+  .custom-tool::after {
+    content: attr(data-letter);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 110px;
+    color: rgba(30,45,74,0.03);
+    position: absolute;
+    bottom: -12px;
+    right: 16px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .custom-tool-tag { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .custom-tool h3 { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 0.03em; color: var(--navy); margin-bottom: 8px; }
+  .custom-tool p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* ── DISCLAIMER ── */
+  .disclaimer {
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    padding: 24px 32px;
+    margin: 40px 0;
+  }
+
+  .disclaimer p { font-size: 15px; font-style: italic; color: var(--muted); line-height: 1.65; }
+  .section-navy .disclaimer { background: rgba(184,150,90,0.07); border-color: rgba(184,150,90,0.4); }
+  .section-navy .disclaimer p { color: rgba(255,255,255,0.45); }
+
+  /* ── DIVIDER ── */
+  .divider { display: flex; align-items: center; gap: 16px; margin: 40px 0; }
+  .divider-line { flex: 1; height: 1px; background: var(--rule); }
+  .section-navy .divider-line { background: rgba(255,255,255,0.07); }
+  .divider-diamond { width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg); flex-shrink: 0; }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--navy);
+    padding: 100px 72px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .closing::before {
+    content: '';
+    position: absolute;
+    bottom: -120px;
+    right: -120px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,150,90,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .closing-statement {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 3vw, 40px);
+    font-style: italic;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.45;
+    max-width: 780px;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .closing-statement strong { font-style: normal; color: var(--gold-light); font-weight: 400; }
+
+  .closing-meta { display: flex; align-items: center; gap: 20px; position: relative; z-index: 2; }
+  .closing-rule { width: 48px; height: 1px; background: rgba(184,150,90,0.4); }
+  .closing-name { font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 0.08em; color: var(--white); }
+  .closing-title { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-light); margin-top: 3px; }
+
+  .closing-logo {
+    margin-top: 56px;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding-top: 32px;
+  }
+
+  .closing-logo img {
+    height: 32px;
+    width: auto;
+    filter: brightness(0) invert(1);
+    opacity: 0.3;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .section { padding: 60px 36px; }
+    .cover-content { padding: 36px 36px 44px; }
+    .hardware-layout { grid-template-columns: 1fr; }
+    .software-grid { grid-template-columns: 1fr 1fr; }
+    .scale-tiers { grid-template-columns: 1fr; }
+    .custom-tools-grid { grid-template-columns: 1fr; }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .cost-range { grid-template-columns: 1fr; }
+    .lifestyle-band-overlay { padding: 0 36px; }
+    .closing { padding: 64px 36px; }
+  }
+
+  @media (max-width: 600px) {
+    .software-grid { grid-template-columns: 1fr; }
+    .cover-meta { flex-direction: column; gap: 20px; }
+    .cover-title { font-size: 52px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD GATE -->
+<div id="gate" style="
+  position: fixed;
+  inset: 0;
+  background: #1e2d4a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+">
+  <img src="https://capstonehomeloans.com/wp-content/uploads/2022/06/Capstone-Logo-2022-NMLS_WH.png"
+    alt="Capstone Home Loans"
+    style="height:40px; width:auto; filter:brightness(0) invert(1); opacity:0.7; margin-bottom:48px;">
+  <div style="
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:rgba(184,150,90,0.7);
+    margin-bottom:24px;
+  ">Confidential Document</div>
+  <input id="pw" type="password" placeholder="Enter access code"
+    onkeydown="if(event.key==='Enter')unlock()"
+    style="
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(184,150,90,0.3);
+      color: #ffffff;
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      padding: 14px 24px;
+      width: 280px;
+      text-align: center;
+      outline: none;
+      margin-bottom: 16px;
+    ">
+  <div id="gate-error" style="
+    font-family:'DM Mono',monospace;
+    font-size:10px;
+    letter-spacing:0.15em;
+    color:rgba(220,80,80,0.7);
+    height:16px;
+    margin-bottom:16px;
+    text-transform:uppercase;
+  "></div>
+  <button onclick="unlock()" style="
+    background: transparent;
+    border: 1px solid rgba(184,150,90,0.4);
+    color: rgba(184,150,90,0.85);
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  "
+  onmouseover="this.style.background='rgba(184,150,90,0.1)'"
+  onmouseout="this.style.background='transparent'">
+    Enter
+  </button>
+</div>
+
+<div id="content" style="display:none;">
+
+<script>
+  function unlock() {
+    var input = document.getElementById('pw').value;
+    if (input === 'YesMatters') {
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    } else {
+      document.getElementById('gate-error').textContent = 'Incorrect — try again';
+      document.getElementById('pw').value = '';
+      document.getElementById('pw').focus();
+    }
+  }
+  document.getElementById('pw').focus();
+</script>
+<section class="cover">
+  <div class="cover-photo"></div>
+  <div class="cover-overlay"></div>
+  <div class="cover-content">
+    <div class="cover-logo">
+      <img src="https://capstonehomeloans.com/wp-content/uploads/2022/06/Capstone-Logo-2022-NMLS_WH.png" alt="Capstone Home Loans">
+    </div>
+    <div class="cover-body">
+      <div class="cover-eyebrow">Marketing Infrastructure Proposal</div>
+      <h1 class="cover-title">
+        Built to
+        <span class="accent">Scale.</span>
+      </h1>
+      <p class="cover-subtitle">A proposed marketing infrastructure built for velocity, brand consistency, and measurable growth across every loan officer, every channel, every market.</p>
+    </div>
+    <div class="cover-meta">
+      <div class="meta-item">
+        <div class="meta-label">Prepared By</div>
+        <div class="meta-value">Wil Randolph</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Prepared For</div>
+        <div class="meta-value">Capstone Home Loans</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Role</div>
+        <div class="meta-value">Marketing Strategist</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-label">Version</div>
+        <div class="meta-value">1.0 &mdash; Proposed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="section section-white">
+  <div class="section-num">01 &mdash; Philosophy</div>
+  <h2 class="section-title">The Approach</h2>
+  <p class="section-intro">This is not a static equipment list. It is a living infrastructure framework, designed to be adopted incrementally, layered onto existing resources, and scaled as Capstone grows.</p>
+
+  <div class="philosophy-grid">
+    <div class="philosophy-cell" data-num="I">
+      <h3>Modular by Design</h3>
+      <p>Every tool operates independently and integrates with the others. Pre-existing platforms and licenses are absorbed into the framework rather than replaced. Nothing here is all-or-nothing.</p>
+    </div>
+    <div class="philosophy-cell" data-num="II">
+      <h3>Strategy Before Technology</h3>
+      <p>The tools in this stack exist to extend reach and remove friction. No platform substitutes for clear positioning, sound judgment, or a coherent brand narrative. Technology is the accelerant. Strategy is the fuel.</p>
+    </div>
+    <div class="philosophy-cell" data-num="III">
+      <h3>Built for One, Architected for Many</h3>
+      <p>Designed to be operated by a single Marketing Strategist while simultaneously supporting multiple loan officers, branches, and business lines through scalable systems and templated workflows.</p>
+    </div>
+    <div class="philosophy-cell" data-num="IV">
+      <h3>Extensible Infrastructure</h3>
+      <p>The platforms selected here are not endpoints. They enable the creation of custom workflows, proprietary templates, and automated pipelines that are built to and owned by Capstone.</p>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    <p>The following recommendations represent a comprehensive, scalable environment. Any tool already in use should be evaluated for compatibility and retention before replacement. This stack is intended to grow with the business, not require full adoption on day one.</p>
+  </div>
+</section>
+
+<!-- LIFESTYLE BAND -->
+<div class="lifestyle-band">
+  <img src="https://capstonehomeloans.com/wp-content/uploads/2017/07/clouds-1835815_1920.jpg" alt="Capstone Home Loans">
+  <div class="lifestyle-band-overlay">
+    <p class="lifestyle-quote">"Making home ownership better, easier." <strong>That mission deserves a marketing function built to match it.</strong></p>
+  </div>
+</div>
+
+<!-- HARDWARE -->
+<section class="section section-light">
+  <div class="section-num">02 &mdash; Hardware</div>
+  <h2 class="section-title">The Workstation</h2>
+  <p class="section-intro">Production-grade creative work demands production-grade hardware. The right tools from day one prevent bottlenecks that cost far more than the equipment itself.</p>
+
+  <div class="hardware-layout">
+    <div class="hardware-hero">
+      <div class="hardware-hero-label">Primary Workstation</div>
+      <div class="hardware-hero-name">Apple MacBook Pro<br>16-Inch M4 Pro<br>Space Black</div>
+      <div class="hardware-hero-spec">36GB Unified Memory &mdash; 1TB SSD &mdash; Thunderbolt 5</div>
+      <div class="hardware-hero-price">Est. $2,499 &mdash; $2,999</div>
+      <div class="hardware-hero-note">Supports dual external displays. Handles concurrent production applications, video rendering, and large brand asset libraries without degradation. W2 employer-provided equipment.</div>
+    </div>
+    <div class="hardware-accessories">
+      <div class="accessory-card">
+        <h4>External Display(s)</h4>
+        <p>Dual 27" 4K monitors are the recommended configuration for simultaneous production across multiple applications. Alternatives include a single Apple Studio Display or a wide-format ultrawide with split-screen capability, depending on workspace and budget. Color accuracy is the non-negotiable requirement across any option.</p>
+        <div class="accessory-price">Est. $400 &mdash; $1,600 depending on configuration</div>
+      </div>
+      <div class="accessory-card">
+        <h4>Thunderbolt 4 Dock</h4>
+        <p>Plugable TBT-UDM. 13 ports, dual 4K output, 100W charging, SD readers, USB-C/A, Ethernet, audio. One cable. Space Gray. No drivers required.</p>
+        <div class="accessory-price">Est. $199</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOFTWARE -->
+<section class="section section-lighter">
+  <div class="section-num">03 &mdash; Software</div>
+  <h2 class="section-title">The Stack</h2>
+  <p class="section-intro">Seven platforms. Each selected for depth, integration potential, and the ability to build upon rather than simply consume.</p>
+
+  <div class="software-grid">
+    <div class="software-card">
+      <div class="software-card-tag">Creative Suite</div>
+      <div class="software-card-category">Production</div>
+      <div class="software-card-name">Adobe Creative Cloud Pro</div>
+      <div class="software-card-desc">Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Lightroom, and Firefly. The primary production environment for all brand, packaging, campaign, print, and motion deliverables. Industry standard. Irreplaceable at this level of output volume and craft.</div>
+      <div class="software-card-price">$69.99 / month</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Rapid Deployment</div>
+      <div class="software-card-category">Templates & Layouts</div>
+      <div class="software-card-name">Canva Pro</div>
+      <div class="software-card-desc">Social templates, branded layouts, slideshows, newsletter headers, and presentation decks. Brand kit management ensures consistency at scale. Operates alongside Creative Cloud as the rapid-deployment layer, enabling fast, on-brand output without full production overhead.</div>
+      <div class="software-card-price">$15.00 / month</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Social Management</div>
+      <div class="software-card-category">Multi-Profile Publishing</div>
+      <div class="software-card-name">Sendible</div>
+      <div class="software-card-desc">Multi-LO social media management across Facebook, Instagram, TikTok, LinkedIn, Google Business Profile, YouTube, WordPress, Threads, X, and Bluesky. Unlimited scheduling, compliance approval workflows, and bulk upload. Traction plan covers 24 profiles across 4 users. Scales to 49 profiles at the Scale tier.</div>
+      <div class="software-card-price">$89.00 / month (Traction)</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Visual Content</div>
+      <div class="software-card-category">Image & Video Production</div>
+      <div class="software-card-name">Higgsfield AI</div>
+      <div class="software-card-desc">Generates lifestyle imagery, cinematic stills, and short-form video at a fraction of traditional production cost and timeline. Expands creative output capacity without expanding headcount. Feeds Creative Cloud and Canva as a raw material source for campaigns, social content, and LO personal brand assets.</div>
+      <div class="software-card-price">$39.00 / month (Plus)</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Video Editing</div>
+      <div class="software-card-category">Short-Form & Reels</div>
+      <div class="software-card-name">CapCut Pro</div>
+      <div class="software-card-desc">Short-form video editing, reel finishing, caption-driven social content, and platform-optimized exports for TikTok, Reels, and Shorts. Fast, intuitive, and built for the volume and cadence modern social demands. Confirm commercial licensing terms before production deployment.</div>
+      <div class="software-card-price">$19.99 / month</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Email Marketing</div>
+      <div class="software-card-category">Campaigns & Automation</div>
+      <div class="software-card-name">Mailchimp</div>
+      <div class="software-card-desc">Newsletter deployment, drip campaigns, audience segmentation, and LO or client communications. Scalable by contact volume. Evaluate against mortgage-specific CRMs such as Surefire or Total Expert as the organization grows.</div>
+      <div class="software-card-price">$20 &mdash; $100 / month</div>
+    </div>
+    <div class="software-card">
+      <div class="software-card-tag">Strategy & Intelligence</div>
+      <div class="software-card-category">Marketing Command Layer</div>
+      <div class="software-card-name">Claude Pro</div>
+      <div class="software-card-desc">Campaign architecture, brand voice, copy production, competitive analysis, and content system design. The connective intelligence behind the stack, integrating natively with Creative Cloud, Canva, Google Drive, and 200+ platforms. Where strategy meets execution at speed.</div>
+      <div class="software-card-price">$20.00 / month</div>
+    </div>
+  </div>
+
+  <div class="disclaimer" style="margin-top:40px;">
+    <p>Tool selection reflects current availability and pricing as of 2026. Any platform already licensed by Capstone should be evaluated for retention and integration before replacement. This stack is modular and can be adopted in phases aligned with budget cycles and operational readiness.</p>
+  </div>
+</section>
+
+<!-- COST -->
+<section class="section section-navy">
+  <div class="section-num">04 &mdash; Investment</div>
+  <h2 class="section-title">Cost Summary</h2>
+  <p class="section-intro">A lean infrastructure investment with a measurable return in brand consistency, content velocity, and LO marketing support capacity.</p>
+
+  <table class="cost-table">
+    <thead>
+      <tr>
+        <th>Platform</th>
+        <th>Tier</th>
+        <th style="text-align:right; font-size:9px; letter-spacing:0.15em;">Monthly Billing</th>
+        <th style="text-align:right; font-size:9px; letter-spacing:0.15em; color:var(--gold-light);">Annual Billing ↓</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Adobe Creative Cloud Pro</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Pro</td>
+        <td class="monthly-val">$69.99</td>
+        <td class="annual-val">$69.99 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($779.99/yr)</span></td>
+      </tr>
+      <tr>
+        <td>Canva Pro</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Pro</td>
+        <td class="monthly-val">$15.00</td>
+        <td class="annual-val">$10.00 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($120/yr — save 33%)</span></td>
+      </tr>
+      <tr>
+        <td>Sendible</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Traction</td>
+        <td class="monthly-val">$89.00</td>
+        <td class="annual-val">$76.00 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($912/yr — save ~15%)</span></td>
+      </tr>
+      <tr>
+        <td>Higgsfield AI</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Plus</td>
+        <td class="monthly-val">$49.00</td>
+        <td class="annual-val">$39.00 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($468/yr — save ~25%)</span></td>
+      </tr>
+      <tr>
+        <td>CapCut Pro</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Pro</td>
+        <td class="monthly-val">$19.99</td>
+        <td class="annual-val">$15.00 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($179.99/yr — save ~25%)</span></td>
+      </tr>
+      <tr>
+        <td>Mailchimp</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Standard</td>
+        <td class="monthly-val">$20 &mdash; $100</td>
+        <td class="annual-val">$17 &mdash; $85 <span style="font-size:10px;color:rgba(255,255,255,0.25);">(save ~15%)</span></td>
+      </tr>
+      <tr>
+        <td>Claude Pro</td>
+        <td style="font-family:'DM Mono',monospace;font-size:12px;color:rgba(255,255,255,0.3);">Pro</td>
+        <td class="monthly-val">$20.00</td>
+        <td class="annual-val">$17.00 <span style="font-size:10px;color:rgba(255,255,255,0.25);">($200/yr — save 17%)</span></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="2">Monthly Software Total</td>
+        <td class="monthly-val">$283 &mdash; $363</td>
+        <td class="annual-val">$224 &mdash; $304</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pricing-note">
+    <p><strong>Pricing Disclosure:</strong> All figures reflect publicly listed rates as of May 2026. Actual costs may vary by tier, contact list volume, regional pricing, and platform changes at time of purchase.</p>
+    <p><strong>Corporate &amp; Volume Discounts:</strong> Company-negotiated discounts have not been applied. Adobe, Canva, Sendible, and Mailchimp each offer business or team tiers that may reduce per-seat costs meaningfully when procured through organizational accounts.</p>
+    <p><strong>Existing Licenses:</strong> Any tools already licensed by Capstone should be evaluated before procurement. This stack is designed to absorb existing resources, not replace them wholesale.</p>
+  </div>
+
+  <div class="cost-range">
+    <div class="cost-range-item">
+      <div class="cost-range-label">One-Time Hardware Investment</div>
+      <div class="cost-range-value">~$4,400</div>
+      <div class="cost-range-sub">MacBook Pro + display(s) + dock. Amortizes over 3&ndash;4 years.</div>
+    </div>
+    <div class="cost-range-item">
+      <div class="cost-range-label">Annual Software (Billed Annually)</div>
+      <div class="cost-range-value">~$3,100</div>
+      <div class="cost-range-sub">Mid-range estimate before corporate discounts. Scales with organizational growth.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SCALABILITY -->
+<section class="section section-white">
+  <div class="section-num">05 &mdash; Scalability</div>
+  <h2 class="section-title">Growth Tiers</h2>
+  <p class="section-intro">This infrastructure is designed to grow with Capstone, not be replaced by it. Each phase builds on the last without requiring a rebuild.</p>
+
+  <div class="scale-tiers">
+    <div class="scale-tier">
+      <div class="scale-tier-badge">Phase 01</div>
+      <h3>Foundation</h3>
+      <p>Core stack deployment. Single operator managing a small LO roster. Establish brand standards, template library, and content calendar systems.</p>
+      <ul>
+        <li>Core software stack active</li>
+        <li>Brand kit and template library built</li>
+        <li>Sendible Traction (up to 6 LOs)</li>
+        <li>Compliance approval workflow defined</li>
+        <li>Monthly content cadence established</li>
+      </ul>
+    </div>
+    <div class="scale-tier featured">
+      <div class="scale-tier-badge">Phase 02</div>
+      <h3>Acceleration</h3>
+      <p>Workflow automation introduced. Content library scaled. LO roster grows. Analytics infrastructure informs content strategy decisions.</p>
+      <ul>
+        <li>Sendible upgrade to Scale (up to 12 LOs)</li>
+        <li>Pre-approved content library deployed</li>
+        <li>Automated scheduling cadences built</li>
+        <li>Mortgage CRM evaluation initiated</li>
+        <li>Custom reporting implemented</li>
+      </ul>
+    </div>
+    <div class="scale-tier">
+      <div class="scale-tier-badge">Phase 03</div>
+      <h3>Custom Systems</h3>
+      <p>Proprietary workflows built on top of the stack. Marketing infrastructure becomes a competitive differentiator, not just a support function.</p>
+      <ul>
+        <li>Scalable content pipelines in place</li>
+        <li>No-code automation via Zapier or Make</li>
+        <li>Mortgage-specific CRM integration</li>
+        <li>LO self-service content portal</li>
+        <li>Performance attribution reporting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOM TOOLS -->
+<section class="section section-light">
+  <div class="section-num">06 &mdash; Beyond the Stack</div>
+  <h2 class="section-title">What Gets Built</h2>
+  <p class="section-intro">The most significant return on this investment is not what the tools do individually. It is what they enable us to build together, proprietary to Capstone.</p>
+
+  <div class="custom-tools-grid">
+    <div class="custom-tool" data-letter="A">
+      <div class="custom-tool-tag">Creative Cloud + Canva</div>
+      <h3>Scalable Content Pipelines</h3>
+      <p>Integrated workflows that produce LO-specific social posts, newsletters, and campaign assets from a single brief, at volume, without sacrificing brand standards or requiring additional headcount.</p>
+    </div>
+    <div class="custom-tool" data-letter="B">
+      <div class="custom-tool-tag">Sendible + Zapier / Make</div>
+      <h3>Automated Publishing Systems</h3>
+      <p>Connect scheduling, CRM data, and content calendars through no-code automation. Posts trigger based on market events, rate changes, or LO milestones. Consistency delivered without manual intervention at every step.</p>
+    </div>
+    <div class="custom-tool" data-letter="C">
+      <div class="custom-tool-tag">Canva + Brand Kit</div>
+      <h3>LO Self-Service Portal</h3>
+      <p>A locked, compliance-safe template library allowing individual loan officers to personalize pre-approved assets with their photo, name, and contact information, with no ability to deviate from brand standards.</p>
+    </div>
+    <div class="custom-tool" data-letter="D">
+      <div class="custom-tool-tag">Strategy + Analytics</div>
+      <h3>Proprietary Market Intelligence</h3>
+      <p>Over time, integrated performance data, campaign history, and competitive analysis build a marketing intelligence resource that is entirely Capstone's own. Sharper decisions. Faster pivots. Compounding returns.</p>
+    </div>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <div class="divider-diamond"></div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="disclaimer">
+    <p>The distinction between this stack and a conventional tool list is architectural intent. Every platform selected here connects to a broader ecosystem and can be extended over time. It is the difference between a marketing department that executes tasks and one that builds equity.</p>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section class="closing">
+  <div class="closing-statement">
+    "Infrastructure without strategy is overhead.<br>
+    Strategy without infrastructure is<strong> intention unrealized.</strong><br>
+    This is the proposal for both<br>
+    working together &mdash; at <strong>full capacity,<br>
+    from day one.</strong>"
+  </div>
+  <div class="closing-meta">
+    <div class="closing-rule"></div>
+    <div>
+      <div class="closing-name">Wil Randolph</div>
+      <div class="closing-title">Marketing Strategist &mdash; Capstone Home Loans &mdash; wilrandolph.com</div>
+    </div>
+  </div>
+  <div class="closing-logo">
+    <img src="https://capstonehomeloans.com/wp-content/uploads/2022/06/Capstone-Logo-2022-NMLS_WH.png" alt="Capstone Home Loans">
+  </div>
+</section>
+
+</div><!-- end #content -->
+
+</body>
+</html>
